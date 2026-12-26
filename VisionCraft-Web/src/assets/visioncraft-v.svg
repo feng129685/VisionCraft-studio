@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      path { stroke: #fff; stroke-width: 2.5; paint-order: stroke; }
+    }
+  </style>
+  <path fill="#000" d="M2 6H23.8V8.3Q18.4 8.6 20.4 14L26.8 31 32.7 17Q34 13.6 33.6 11C33 7.5 35.4 4.5 39.4 4.5C43.2 4.5 45.2 7.1 45.2 10Q45.2 12.8 41.8 16.8Q36 23 31.4 32.1L26.5 41.5Q25.7 43 24 43H21.6L8.7 14C7.1 10.3 5.5 8.6 2 8.3Z"/>
+</svg>

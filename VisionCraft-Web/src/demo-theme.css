@@ -1,0 +1,61 @@
+/* Shared palette for the arc gallery, upload surface and editing controls. */
+:root {
+  color: #202325;
+  background: #fafafa;
+  --muted: #484e50;
+  --line: #22292b2b;
+  --soft: #ffffffa8;
+  --paper: #f7f8f8;
+  --accent: #202628;
+  --wash: #ffffffa6;
+  --selected-line: #26303399;
+  --glass: linear-gradient(135deg, #ffffffc9, #f6f8f899);
+}
+.brand-mark { display: block; flex: none; border: 0; border-radius: 0; background: none; backdrop-filter: none; color-scheme: light; }
+#device::before, #state:not(:empty)::before { background: #7a8586; }
+.icon, #modes button, .field > svg, #clear-target { color: var(--muted); }
+.field, textarea { border-color: var(--line); background: linear-gradient(135deg, #ffffffd9, #f8f9f999); }
+.settings { scrollbar-color: #a5adad transparent; }
+aside { background: #ffffff26; }
+.flow-nav [aria-current=step] { color: var(--accent); font-weight: 600; }
+.flow-nav [aria-current=step] .flow-number {
+  color: white; background: var(--button-reflection), var(--smoked-glass); border-color: #1b242666;
+  box-shadow: inset 0 1px 2px #ffffff80, inset 0 -2px 4px #12161645,
+    0 0 0 2px #ffffffe0, 0 0 0 3px #242c2e42, 0 4px 10px #10181826;
+}
+.flow-nav [data-complete=true] .flow-number { color: var(--accent); border-color: var(--selected-line); background-color: var(--wash); }
+#task-progress { background: var(--line); }
+.select-popover { background: linear-gradient(135deg, #fffffff5, #f1f4f4f5); border-right-color: var(--line); border-bottom-color: var(--line); box-shadow: 0 12px 32px #1922231f, inset 0 1px 0 #fff; }
+.select-option { color: #303537; }
+.select-option[aria-selected=true] { background: #fff; color: var(--accent); box-shadow: inset 0 0 0 1px var(--line); }
+.select-option:hover, .select-option.highlighted { background: #e6ebeb; }
+.select-option[aria-selected=true].highlighted { background: #dce2e2; }
+.feedback { background: var(--accent); }
+.tag { background: #ffffffed; color: var(--accent); }
+#metrics b, #percent { color: var(--muted); }
+.transparent, .preview.cutout:has(img) { background: repeating-conic-gradient(#fff 0 25%, #ebeeee 25% 50%) 0 0/20px 20px; }
+.arc-home { --radius: 480px; --card-size: 120px; display: flex; flex: 1; flex-direction: column; justify-content: center; align-items: center; width: 100%; padding: 24px 0 54px; }
+.arc-gallery { position: relative; flex: none; width: 100%; height: calc(var(--radius) * 1.2); }
+.arc-position { position: absolute; width: var(--card-size); height: var(--card-size); left: calc(50% + var(--radius) * var(--arc-x)); top: calc(var(--radius) * (1.2 - var(--arc-y))); transform: translate(-50%, -50%); }
+.arc-reveal { width: 100%; height: 100%; animation: arc-enter .8s ease-out both; animation-delay: var(--delay); }
+.arc-tile { width: 100%; height: 100%; overflow: hidden; border-radius: 16px; border: 1px solid #e5e7eb; box-shadow: 0 20px 25px -5px #0002, 0 8px 10px -6px #0002; background: #fff; transform: rotate(var(--rotation)); transition: transform .2s var(--ease); }
+.arc-tile:hover { transform: rotate(var(--rotation)) scale(1.05); }
+.arc-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.arc-copy { position: relative; z-index: 10; text-align: center; max-width: 600px; margin-top: calc(var(--radius) * -.49); animation: arc-copy-enter .8s ease-out .8s both; }
+#hero-title { font-family: var(--font-display); font-size: 64px; line-height: 1.1; font-weight: 570; outline: none; }
+.arc-subtitle { font-size: 25px; font-weight: 500; line-height: 1.5; margin-top: 18px; }
+.arc-description { color: var(--muted); font-size: 16px; line-height: 1.8; margin-top: 14px; }
+.arc-actions { display: flex; justify-content: center; gap: 14px; margin-top: 30px; }
+.arc-actions .quiet { min-height: 48px; height: auto; padding: 12px 24px; font-size: 16px; border-radius: 24px; }
+.arc-actions svg { width: 16px; height: 16px; }
+@keyframes arc-enter { from { opacity: 0; transform: translateY(10%); } to { opacity: 1; transform: translateY(0); } }
+@keyframes arc-copy-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (min-width: 911px) and (max-height: 820px) { .arc-home { --radius: 392px; --card-size: 114px; padding-block: 8px 32px; } #hero-title { font-size: 52px; } .arc-subtitle { margin-top: 14px; font-size: 22px; } .arc-actions { margin-top: 24px; } }
+@media (max-width: 1100px) { .arc-home { --radius: 360px; --card-size: 100px; } }
+@media (max-width: 639px) { .arc-actions { flex-direction: column; align-items: stretch; } .arc-tile { border-radius: 8px; } }
+@media (max-width: 910px) { .arc-home { --radius: 280px; --card-size: 86px; padding-top: 30px; } .arc-copy { margin-top: -70px; } #hero-title { font-size: 46px; } .arc-subtitle { font-size: 20px; } }
+@media (max-width: 720px) { .arc-home { --radius: 212px; --card-size: 70px; padding-block: 36px 48px; } .arc-copy { margin-top: -16px; } #hero-title { font-size: 40px; } .arc-subtitle { font-size: 18px; } .arc-description { font-size: 13px; } .arc-actions .quiet { padding-inline: 20px; font-size: 13px; } }
+@media (max-width: 520px) { .arc-home { --radius: min(151px, calc((100vw - 80px) / 2)); --card-size: 62px; padding-block: 30px 48px; } .arc-gallery { width: calc(100% + 8px); height: 196px; } .arc-position { top: calc(186px - var(--radius) * var(--arc-y)); } .arc-copy { margin-top: 8px; } #hero-title { font-size: 36px; } .arc-subtitle { margin-top: 16px; font-size: 17px; } .arc-description { margin-top: 12px; font-size: 13px; } .arc-actions { margin-top: 24px; gap: 10px; } .arc-actions .quiet { padding-inline: 18px; } }
+@media (max-width: 360px) { .arc-home { --radius: 123px; --card-size: 52px; padding-top: 24px; } .arc-gallery { height: 166px; } .arc-position { top: calc(158px - var(--radius) * var(--arc-y)); } #hero-title { font-size: 32px; } .arc-subtitle { font-size: 15px; } .arc-description { font-size: 12px; } .arc-actions .quiet { padding-inline: 16px; font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .arc-reveal, .arc-copy { animation: none; } .arc-tile { transition: none; } .arc-tile:hover { transform: rotate(var(--rotation)); } .liquid-glass-buttons .arc-actions .quiet { transition: none; transform: none; } }
+@media (forced-colors: active) { .arc-tile { border-color: CanvasText; } .select-option { color: CanvasText; } .select-option[aria-selected=true] { color: HighlightText; background: Highlight; } }

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fafafa" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/visioncraft-v.svg" />
+    <title>VisionCraft · 目标提取与背景复原</title>
+    <script type="module" src="/src/demo.js"></script>
+  </head>
+  <body data-page="home" class="liquid-glass-buttons">
+    <div class="morph-backdrop" aria-hidden="true">
+      <img src="/src/assets/morph-scenes/hills.jpg" alt="" fetchpriority="high" />
+      <img alt="" />
+      <canvas hidden></canvas>
+    </div>
+    <header class="topbar">
+      <a class="brand" href="#/" aria-label="VisionCraft 首页"><img class="brand-mark" src="/src/assets/visioncraft-v.svg" alt="" width="42" height="42" /><span><strong>VisionCraft</strong><small>本机目标提取与背景复原</small></span></a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#/" data-nav="home"><i data-icon="house"></i><span>首页</span></a>
+        <a href="#/studio" data-nav="studio"><i data-icon="panels-top-left"></i><span>工作台</span></a>
+        <a id="history" href="#/history" data-nav="history"><i data-icon="history"></i><span>处理记录</span></a>
+      </nav>
+      <span id="device" role="status">正在连接本机</span>
+    </header>
+    <div class="workspace-heading"><div><span class="workspace-kicker" id="page-kicker">多模态图像处理</span><h1 id="page-title" tabindex="-1">VisionCraft<span id="page-suffix"> / 本地创作</span></h1></div><div class="workspace-caption" id="workspace-caption"><i data-icon="cpu"></i><span>本机推理<span class="caption-separator">·</span>图像留在本地</span></div><a id="back-records" class="quiet" href="#/history" hidden><i data-icon="arrow-left"></i>处理记录</a></div>
+    <main id="home-page" class="arc-home" aria-labelledby="hero-title">
+      <div id="hero-gallery" class="arc-gallery" aria-label="图像素材与背景场景画廊"></div>
+      <div class="arc-copy">
+          <h1 id="hero-title" tabindex="-1">VisionCraft</h1>
+        <p class="arc-subtitle">让画面的主角，自由出场。</p>
+        <p class="arc-description">提取你想要的目标，复原它身后的风景，<br class="hero-linebreak" />或为它换一个新场景。</p>
+        <div class="arc-actions">
+          <a id="hero-start" class="quiet hero-primary" href="#/upload">开始创作<i data-icon="arrow-right"></i></a>
+          <a class="quiet hero-secondary" href="#/history"><i data-icon="images"></i>查看作品</a>
+        </div>
+      </div>
+    </main>
+    <main id="studio-page" class="studio-layout" aria-label="图像工作台" hidden>
+      <nav id="flow-nav" class="flow-nav" aria-label="创作步骤">
+        <ol>
+          <li><button data-flow="upload"><span class="flow-number"><span>01</span><i data-icon="check"></i></span><span>选择图片</span></button></li>
+          <li><button data-flow="configure"><span class="flow-number"><span>02</span><i data-icon="check"></i></span><span>处理设置</span></button></li>
+          <li><button data-flow="process"><span class="flow-number"><span>03</span><i data-icon="check"></i></span><span>处理过程</span></button></li>
+          <li><button data-flow="result"><span class="flow-number">04</span><span>对比与导出</span></button></li>
+        </ol>
+        <span id="flow-position" aria-live="polite">第 1 步，共 4 步</span>
+      </nav>
+      <div class="studio-surface">
+      <div class="settings" id="flow-panels">
+          <section id="input-panel" class="flow-panel" aria-labelledby="input-heading">
+          <h2 id="input-heading" class="sr-only" tabindex="-1">选择你的图片</h2>
+          <div id="demo-upload"></div>
+          <a id="home-resume" class="quiet" href="#/studio" hidden><span>继续创作</span><i data-icon="arrow-right"></i></a>
+          <section id="home-samples" class="home-samples" aria-labelledby="home-samples-title">
+            <div class="section-title"><h3 id="home-samples-title">示例图片</h3></div>
+            <div id="home-sample-grid" class="home-sample-grid"></div>
+          </section>
+          </section>
+          <section id="config-panel" class="flow-panel" aria-labelledby="config-heading" hidden>
+          <div class="section-title"><h2 id="config-heading" tabindex="-1">你想如何处理？</h2><i data-icon="sliders-horizontal"></i></div>
+          <div class="config-source"><img id="config-image" alt="" /><div><strong id="config-name"></strong><small id="config-source-label"></small></div></div>
+          <div id="modes" role="group" aria-label="处理模式">
+            <button data-mode="extract"><i data-icon="scan"></i><span><strong>提取目标</strong><small>保留主体，<span>导出透明背景</span></small></span><i data-icon="check"></i></button>
+            <button data-mode="remove"><i data-icon="eraser"></i><span><strong>移除目标</strong><small>擦去物体，<span>复原周围背景</span></small></span><i data-icon="check"></i></button>
+            <button data-mode="replace"><i data-icon="images"></i><span><strong>更换背景</strong><small>保留主体，<span>生成新的场景</span></small></span><i data-icon="check"></i></button>
+          </div>
+          <label for="target">目标描述<span id="auto-label">留空自动识别</span></label>
+          <div class="field"><i data-icon="crosshair"></i><input id="target" maxlength="100" placeholder="自动识别主体" autocomplete="off" /><button id="clear-target" class="icon" title="清空并自动识别" aria-label="清空并自动识别"><i data-icon="x"></i></button></div>
+          <div id="background">
+            <label for="scene">背景场景<span id="scene-name">林间空地</span></label>
+            <div id="scene-options" role="group" aria-label="背景场景预览"></div>
+            <div class="field"><i data-icon="mountain"></i><select id="scene">
+              <option value="forest">林间空地</option><option value="mountain">雪山公路</option>
+              <option value="coast">海岸日落</option><option value="studio">摄影棚</option>
+              <option value="custom">自定义场景</option>
+            </select></div>
+          </div>
+          <div id="custom" hidden><label for="description">场景描述<span>必填</span></label><textarea id="description" maxlength="240" placeholder="英文描述，例如 a park in autumn" aria-describedby="description-error"></textarea><p id="description-error" class="field-error" hidden>请填写希望生成的背景场景。</p></div>
+          <p id="batch-note" class="context-note" hidden></p>
+          </section>
+          <section id="progress-panel" class="flow-panel" aria-labelledby="progress-heading" hidden>
+            <div class="section-title"><h2 id="progress-heading" tabindex="-1">正在处理图像</h2><span id="progress-symbol"><i data-icon="processing"></i></span></div>
+            <p id="progress-message" class="flow-message" role="status"></p>
+            <div id="task-summary" class="task-summary"></div>
+            <div id="task-progress" role="progressbar" aria-label="本批次已完成图片"><span></span></div>
+            <p id="task-count" class="context-note"></p>
+            <div id="processing-list" class="task-list" aria-label="处理队列"></div>
+            <button id="follow-progress" class="quiet"><i data-icon="play"></i>跟随最新阶段</button>
+          </section>
+          <section id="result-panel" class="flow-panel" aria-labelledby="result-heading" hidden>
+            <div class="section-title"><h2 id="result-heading" tabindex="-1">作品已就绪</h2><p id="result-summary" class="context-note"></p><a id="open-result" class="quiet"><i data-icon="arrow-up-right"></i>打开独立结果页</a></div>
+            <div id="result-list" class="task-list" aria-label="本次处理结果"></div>
+          </section>
+      </div>
+      <section id="workspace" aria-label="图像工作台">
+        <div class="toolbar">
+          <h2 id="title">原始图像</h2><span id="state" role="status"></span>
+          <div id="views" role="group" aria-label="查看方式">
+            <button id="single"><i data-icon="image"></i>单图</button>
+            <button id="compare"><i data-icon="columns-2"></i>对比</button>
+          </div>
+          <button id="expand" class="icon" title="全屏预览" aria-label="全屏预览"><i data-icon="maximize"></i></button>
+          <a id="download" class="icon" title="下载当前阶段 PNG" aria-label="下载当前阶段 PNG" download><i data-icon="download"></i></a>
+          <a id="bundle" class="quiet" download title="导出所有阶段 PNG 与处理记录"><i data-icon="file-archive"></i>导出全部</a>
+        </div>
+        <div id="board">
+          <div id="frame" hidden>
+            <img id="output" alt="当前处理阶段" draggable="false" />
+            <div id="reveal-control"></div>
+            <span class="tag left">原图</span><span class="tag right" id="after-label"></span>
+          </div>
+          <button id="empty" class="quiet" hidden><i data-icon="image-up"></i>选择图片</button>
+        </div>
+        <div class="under-image">
+          <div id="split-row"><span>原图</span><input id="split" type="range" min="0" max="100" value="50" aria-label="原图显示比例" /><span id="result-name">处理结果</span><output id="percent" for="split">50%</output></div>
+          <div id="details"></div>
+        </div>
+        <section class="pipeline" aria-label="处理过程">
+          <div class="section-title"><h2>阶段图像</h2><span id="metrics"></span></div>
+          <div id="steps"></div>
+        </section>
+      </section>
+      </div>
+      <div id="flow-footer" class="flow-footer">
+        <p id="notice" role="alert" hidden></p>
+        <div class="flow-actions">
+          <button id="flow-back" class="quiet"><i data-icon="arrow-left"></i><span>上一步</span></button>
+          <span id="flow-hint" class="context-note" role="status"></span>
+          <button id="flow-next" class="quiet flow-primary"><span>下一步：处理设置</span><i data-icon="arrow-right"></i></button>
+          <button id="run" class="primary" disabled hidden><i data-icon="play"></i><span>开始处理</span></button>
+        </div>
+      </div>
+    </main>
+    <div id="feedback" class="feedback" role="status" hidden></div>
+    <main id="records" class="records-page" aria-labelledby="page-title" hidden>
+      <div class="record-tools">
+        <label class="record-search field" for="record-search"><i data-icon="search"></i><input id="record-search" type="search" placeholder="搜索图片名称或目标" aria-label="搜索图片名称或目标" /></label>
+        <div class="field record-filter"><i data-icon="sliders-horizontal"></i><select id="record-filter" aria-label="筛选处理模式"><option value="all">全部模式</option><option value="extract">提取目标</option><option value="remove">移除目标</option><option value="replace">更换背景</option></select></div>
+        <span id="record-count" role="status"></span>
+        <a href="#/studio" class="quiet"><i data-icon="plus"></i>新建任务</a>
+      </div>
+      <div id="records-notice" class="records-notice" role="status" hidden></div>
+      <div class="record-columns" aria-hidden="true"><span>图片 / 目标</span><span>处理方式</span><span>创建时间</span><span>状态</span><span></span></div>
+      <div id="record-list"></div>
+    </main>
+    <main id="route-error" class="route-error" aria-labelledby="page-title" hidden><i data-icon="image"></i><p id="route-message" role="status"></p><a href="#/history" class="quiet"><i data-icon="arrow-left"></i>返回处理记录</a></main>
+    <footer class="page-footer">
+      <span>VisionCraft / 多模态图像处理</span>
+      <section class="background-picker" aria-label="背景图片" aria-roledescription="轮播">
+        <button type="button" id="background-prev" title="上一张背景" aria-label="上一张背景"><i data-icon="chevron-left"></i></button>
+        <div id="background-strip"></div>
+        <button type="button" id="background-next" title="下一张背景" aria-label="下一张背景"><i data-icon="chevron-right"></i></button>
+        <button id="background-motion" type="button" title="暂停背景动效" aria-label="暂停背景动效" hidden><i data-icon="pause"></i></button>
+      </section>
+    </footer>
+  </body>
+</html>

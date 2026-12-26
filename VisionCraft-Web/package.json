@@ -1,0 +1,33 @@
+{
+  "name": "visioncraft-web",
+  "version": "0.5.1",
+  "private": true,
+  "type": "module",
+  "description": "Public web surface for VisionCraft: case gallery, honest queueing, local GPU worker.",
+  "scripts": {
+    "start": "node scripts/start-demo.mjs",
+    "demo": "node scripts/start-demo.mjs",
+    "build:demo": "vite build --config vite.demo.config.js",
+    "start:site": "vite --host 127.0.0.1 --port 5178 --strictPort",
+    "server": "node server/server.mjs",
+    "test": "node tests/app.test.mjs && node tests/server.test.mjs",
+    "test:app": "node tests/app.test.mjs",
+    "test:server": "node tests/server.test.mjs",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "3.4",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.11"
+  },
+  "dependencies": {
+    "lucide": "0.468.0",
+    "lucide-react": "^0.468.0",
+    "motion": "^12.43.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-dropzone": "^14.4.1"
+  }
+}

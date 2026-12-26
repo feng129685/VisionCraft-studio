@@ -1,0 +1,142 @@
+/* Keep the centre clear: most of the reflected light sits on the rim. */
+.liquid-glass-buttons {
+  --button-ink: #292f30;
+  --smoked-glass: #151c1ecc;
+  --button-fill: #ffffff46;
+  --button-hover-fill: #ffffff80;
+  --button-edge: #26303229;
+  --button-sheen: linear-gradient(165deg, #ffffff3d, transparent 44%, #ffffff0d 76%, #ffffff35);
+  --button-reflection: linear-gradient(166deg, #ffffff47, #ffffff05 40%, transparent 66%, #ffffff2b);
+  --button-shadow: 0 2px 3px #18202109, 0 5px 14px -6px #18202121;
+  --spring: cubic-bezier(.34, 1.36, .5, 1);
+  --glass-blur: blur(12px) saturate(1.4);
+}
+
+.liquid-glass-buttons :is(.site-nav, .quiet, .icon, #run, #modes button, #views button, #scene-options button, #steps button, .task-list button, .background-picker > button) {
+  position: var(--control-position, relative);
+  isolation: isolate;
+  color: var(--button-ink);
+  background: var(--button-sheen), var(--button-fill);
+  border: 1px solid var(--button-edge);
+  box-shadow: inset 0 1px 2px #ffffff45, inset 0 -1px 2px #1520220c, var(--button-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  transition: transform .21s var(--spring), background-color .18s, border-color .18s, box-shadow .18s, color .18s;
+
+  @supports (mask-composite: exclude) {
+    &::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+      background: linear-gradient(145deg, #fffe, #ffffff30 40%, transparent 60%, #ffffffa6);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+  }
+  &:is(:disabled, [aria-disabled=true], a:not([href])) {
+    opacity: .48; box-shadow: none; cursor: not-allowed;
+  }
+  @media (hover: hover) {
+    &:is(button:enabled, a[href]):not([aria-disabled=true]):hover {
+      background-color: var(--button-hover-fill);
+      box-shadow: inset 0 1px 2px #ffffff85, var(--button-shadow), 0 4px 12px -6px #15202233;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) {
+      &:is(button:enabled, a[href]):not([aria-disabled=true], [aria-pressed=true]):hover { transform: translateY(-1px); }
+    }
+    &:is(button:enabled, a[href]):not([aria-disabled=true]):active {
+      transform: scale(.975); transition-duration: .09s;
+      box-shadow: inset 0 2px 5px #11191940, inset 0 -1px 0 #fff6;
+    }
+  }
+}
+
+/* A single sliding lens follows the existing aria-current route mapping. */
+.site-nav { --button-fill: #ffffff35; --button-edge: #242b2c26; }
+.site-nav::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset: 4px auto 4px 4px; width: calc((100% - 8px) / 3); border-radius: inherit;
+  background: linear-gradient(155deg, #fffffff2, #ffffff91 55%, #eff4f4ba);
+  box-shadow: inset 0 0 0 1px #fffe, inset 0 -2px 4px #14202112,
+    0 0 0 1px #1b262622, 0 2px 6px #1b262624;
+  transition: transform .32s cubic-bezier(.22, .85, .25, 1.08);
+}
+.site-nav:has([data-nav=studio][aria-current])::after { transform: translateX(100%); }
+.site-nav:has([data-nav=history][aria-current])::after { transform: translateX(200%); }
+.site-nav:not(:has([aria-current]))::after { display: none; }
+.site-nav a:not([aria-current]):hover { background: #ffffff28; color: var(--button-ink); }
+.site-nav a { transition: transform .16s var(--spring), background-color .18s, color .18s; }
+.site-nav a:active { transform: scale(.97); }
+
+.liquid-glass-buttons button[aria-pressed=true] {
+  --button-ink: var(--accent); --button-fill: var(--wash); --button-hover-fill: #ffffffcc;
+  --button-edge: var(--selected-line); --button-shadow: 0 0 0 2px #fff9, 0 3px 8px #1b262625;
+}
+
+/* Light catches the main action from above, with a softer reflection at the base. */
+.liquid-glass-buttons :where(#run:enabled, .flow-primary:enabled, .record-tools > a, .hero-primary) {
+  --button-ink: white; --button-fill: var(--smoked-glass); --button-hover-fill: #111819e0;
+  --catch-light: #ffffff2b;
+  --button-sheen: var(--button-reflection); --button-edge: #19242680;
+  --button-shadow: inset 0 0 0 1px #fff3, inset 0 -3px 8px #ffffff14, 0 2px 4px #10181824, 0 6px 18px -6px #10181859;
+  --glass-blur: blur(16px) saturate(1.55);
+}
+.liquid-glass-buttons .arc-actions .hero-primary {
+  --button-ink: #171c1d; --button-fill: #ffffffbd; --button-hover-fill: #ffffffde;
+  --pass-delay: 1.45s; --catch-light: #ffffffcf;
+  --button-edge: #ffffffeb;
+  --button-sheen: linear-gradient(162deg, #fff, #ffffff24 43%, transparent 68%, #ffffffad);
+  --button-shadow: inset 0 2px 3px #fff, inset 0 -3px 5px #2435381c, 0 0 0 3px #fff2, 0 3px 12px #10181833;
+}
+.liquid-glass-buttons :is(.flow-primary, #run):disabled { --button-fill: #ffffff24; --button-ink: var(--muted); }
+.liquid-glass-buttons :is(.hero-primary, .flow-primary, #run, .record-tools > a):focus-visible { outline-offset: 5px; }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .liquid-glass-buttons :is(#run:enabled, .flow-primary:enabled, .record-tools > a, .hero-primary) {
+    background-image: linear-gradient(108deg, transparent 36%, var(--catch-light) 49%, transparent 62%), var(--button-sheen);
+    background-size: 300% 100%, 100% 100%; background-position: 100% 0, center; background-repeat: no-repeat;
+    animation: glass-pass .85s ease-out var(--pass-delay, .18s) 1;
+  }
+  :is(.hero-primary, .flow-primary) > svg,
+  .entry-sample > span > svg { transition: transform .22s var(--spring); }
+  :is(.hero-primary, .flow-primary:enabled):is(:hover, :focus-visible) > svg,
+  .entry-sample:is(:hover, :focus-visible) > span > svg { transform: translateX(3px); }
+}
+@keyframes glass-pass { to { background-position: 0% 0, center; } }
+.liquid-glass-buttons :is(.flow-actions button, .arc-actions a, #home-resume, .record-tools > a) { border-radius: 99px; }
+.liquid-glass-buttons :is(.entry-sample, #modes button, #scene-options button, .task-list button, #steps button) { border-radius: 8px; }
+.entry-sample img { border-radius: 5px; }
+#views { background: #2128280a; box-shadow: inset 0 1px 3px #2128280d; }
+#views button { border-radius: 4px; }
+
+/* On the full-contrast gallery, use smoked glass behind light labels. */
+body[data-page=home] :is(.site-nav, .hero-secondary, .background-picker > button) {
+  --button-ink: white; --button-fill: #11171775; --button-hover-fill: #11171790;
+  --button-edge: #ffffff40; --button-sheen: linear-gradient(160deg, #ffffff1f, transparent 65%, #ffffff0a);
+  --button-shadow: 0 4px 14px #1117171a;
+}
+body[data-page=home] .site-nav a:not([aria-current]) { color: white; }
+body[data-page=home] .site-nav::after { background-color: #ffffffad; }
+
+/* Negative stacking keeps the moving sheen behind text, icons and photos. */
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .liquid-glass-buttons :where(.site-nav a, .quiet, .icon, #run, #modes button, #views button, #scene-options button, #steps button, .task-list button, .background-picker > button)::after {
+    --glass-sheen: #ffffff9e;
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: -1; border-radius: inherit;
+    background: radial-gradient(98px 68px at var(--glint, 50% 0%), var(--glass-sheen), transparent 70%);
+    mix-blend-mode: soft-light; opacity: 0; transition: opacity .2s;
+  }
+  .liquid-glass-buttons :is(a[href], button:enabled):not([aria-disabled=true]):hover::after { opacity: .7; }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass-buttons { --button-fill: #ffffffad; }
+  body[data-page=home] :is(.site-nav, .hero-secondary, .background-picker > button) { --button-fill: #161d1db8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-nav a:active { transform: none; }
+}
+@media (forced-colors: active) {
+  .site-nav::after { display: none; }
+  .site-nav a[aria-current], button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -3px; }
+}

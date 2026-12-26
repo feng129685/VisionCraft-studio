@@ -1,0 +1,69 @@
+/* Full ChillRoundF v3.0 character set, locally packaged as WOFF2. */
+@font-face {
+  font-family: 'ChillRoundF';
+  src: url('./assets/fonts/chill-round.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --font-ui: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei UI', system-ui, sans-serif;
+  --font-display: 'Fredoka', 'ChillRoundF', var(--font-ui);
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, select, textarea, a { font-family: inherit; }
+button, .quiet, .icon, .site-nav a { line-height: 1.25; }
+.brand strong { display: block; font: 580 23px/1.1 var(--font-display); }
+.brand small { font: 400 12px/1.3 var(--font-display); margin-top: 3px; }
+.site-nav a, .flow-nav button, .quiet, .primary, .arc-subtitle, .arc-description,
+.upload-copy, .section-title :is(h2, h3), .toolbar h2, #modes strong, #scene-options button,
+#views button, #steps strong, .config-source strong, .record-columns, .tag, #split-row {
+  font-family: var(--font-display);
+}
+.workspace-heading h1 { font: 500 28px/1.3 var(--font-display); }
+.workspace-heading h1 span, .section-number, #steps b, #steps small, #percent,
+.entry-sample small, #flow-hint { font-family: var(--font-ui); }
+.workspace-heading h1 span { font-weight: 400; }
+.workspace-kicker { font: 500 14px/1.4 var(--font-display); }
+body[data-page=result] .workspace-kicker { font: 400 12px/1.5 var(--font-ui); }
+.section-title h2, .home-samples h3, .toolbar h2 { font-size: 17px; line-height: 1.35; }
+
+/* The Chinese face has one weight. Add a little ink only to titles and current actions. */
+.workspace-heading h1, .arc-subtitle, .section-title :is(h2, h3), .toolbar h2,
+.site-nav [aria-current], .flow-nav [aria-current], #upload-title, #modes strong,
+.entry-sample strong, .hero-primary, .flow-primary, #run { -webkit-text-stroke: .025em; }
+.workspace-heading h1 span { -webkit-text-stroke: 0; }
+.flow-primary, #run, .hero-primary { font-weight: 500; }
+.flow-actions button { font-size: 15px; }
+.entry-sample strong { font-size: 15px; line-height: 1.4; }
+.entry-sample small { font-size: 12px; font-weight: 400; line-height: 1.35; }
+.record-picture strong { font-weight: 500; line-height: 1.5; }
+.record-picture small { line-height: 1.6; }
+.sample-heading, label { line-height: 1.4; }
+#drop strong { font-weight: 500; line-height: 1.5; }
+#drop small, #steps small, #examples button > span, .local-note { line-height: 1.4; }
+#scene-options button > span:last-of-type { line-height: 1.4; }
+#steps strong { line-height: 1.4; }
+#device, #state, #metrics, #percent, time { font-variant-numeric: tabular-nums lining-nums; }
+#metrics { line-height: 1.4; }
+.field input, .field select, textarea { font-weight: 400; line-height: 1.5; }
+.page-footer { font: 400 12px/1.4 var(--font-display); }
+@media (max-width: 910px) {
+  .brand strong { font-size: 21px; }
+  .brand small { font-size: 11px; }
+  .workspace-heading h1 { font-size: 25px; }
+}
+@media (max-width: 620px) {
+  .workspace-heading h1 { font-size: 23px; }
+  .section-title h2, .home-samples h3, .toolbar h2 { font-size: 16px; }
+  .brand strong { font-size: 19px; }
+  .brand small { font-size: 10px; }
+  .entry-sample strong { font-size: 14px; }
+}

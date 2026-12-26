@@ -1,0 +1,32 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Python
+*.py text diff=python
+*.pyw text diff=python
+
+# PowerShell
+*.ps1 text diff=bash
+*.psm1 text diff=bash
+
+# Batch
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Shell
+*.sh text eol=lf
+
+# Markdown
+*.md text diff=markdown
+
+# Config
+*.json text
+*.toml text
+*.cfg text
+*.ini text
+
+# Binary
+*.jpg binary
+*.png binary
+*.pth binary
+*.pkl binary

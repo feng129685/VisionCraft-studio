@@ -1,0 +1,20 @@
+name: Repository hygiene
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  public-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Check public repository docs
+        run: python scripts/check_public_docs.py

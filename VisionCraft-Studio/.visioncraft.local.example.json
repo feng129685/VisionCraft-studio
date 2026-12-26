@@ -1,0 +1,7 @@
+{
+  "legacy_roots": [
+    "D:\\path\\to\\existing\\VisionCraft-or-Grounded-SAM-environment"
+  ],
+  "public_hostname": "your-public-hostname.example.com",
+  "hf_home": "D:\\hf-cache"
+}
